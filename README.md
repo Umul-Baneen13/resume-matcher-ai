@@ -32,3 +32,12 @@ py -3.11 -m venv .venv
 
 pip install -r requirements.txt
 
+
+## Dataset files
+
+The generator produces three JSONL files in `data/synthetic/`:
+- `candidates.jsonl` — 300 synthetic candidate profiles
+- `jobs.jsonl` — 60 synthetic job postings
+- `outcomes.jsonl` — 1,200 synthetic application outcomes
+
+These generated files are ignored by Git. Run the documented command to recreate them locally.
