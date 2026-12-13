@@ -1,0 +1,2 @@
+﻿# Synthetic resume matcher dataset generator
+# No third-party packages required for Week 1.
