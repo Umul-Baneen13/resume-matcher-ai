@@ -1,2 +1,6 @@
-﻿# Synthetic resume matcher dataset generator
-# No third-party packages required for Week 1.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+scikit-learn>=1.3
+httpx>=0.27      # needed by fastapi.testclient
+pytest>=8.0
