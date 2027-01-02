@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from matcher.ranking.hybrid_matcher import HybridMatcher
+from matcher.safety.guardrails import sanitize_resume
 from matcher.taxonomy.normalizer import DEFAULT_TAXONOMY_PATH
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -54,4 +55,6 @@ def run_match(
         "preferred_skills": list(preferred),
         "min_years": 0,
     }
-    return matcher.score(job, {"text": resume, "years_experience": years})
+    # Injection phrases are stripped and PII redacted BEFORE scoring, so neither can change the score.
+    clean = sanitize_resume(resume).text
+    return matcher.score(job, {"text": clean, "years_experience": years})
